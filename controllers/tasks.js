@@ -1,3 +1,15 @@
 export const getAllTasks = (req, res) => {
-  res.send("All Items");
+  res.send("get all tasks");
+};
+export const createTask = (req, res) => {
+  res.send("create a task");
+};
+export const getTask = (req, res) => {
+  res.send("get a single task");
+};
+export const updateTask = (req, res) => {
+  res.send("update a task");
+};
+export const deleteTask = (req, res) => {
+  res.send("delete a task");
 };
