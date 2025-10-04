@@ -3,6 +3,7 @@ import tasks from "./routes/tasks.js";
 import { connectDB } from "./db/connect.js";
 import dotenv from "dotenv";
 import notFound from "./middleware/not-found.js";
+import errorHandlerMiddleware from "./middleware/error-handler.js";
 
 dotenv.config();
 
@@ -16,6 +17,7 @@ app.use(express.json());
 app.use("/api/v1/tasks", tasks);
 
 app.use(notFound);
+app.use(errorHandlerMiddleware);
 
 const start = async () => {
   try {
