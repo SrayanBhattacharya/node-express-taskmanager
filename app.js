@@ -2,6 +2,7 @@ import express from "express";
 import tasks from "./routes/tasks.js";
 import { connectDB } from "./db/connect.js";
 import dotenv from "dotenv";
+import notFound from "./middleware/not-found.js";
 
 dotenv.config();
 
@@ -13,6 +14,8 @@ app.use(express.static("./public"));
 app.use(express.json());
 
 app.use("/api/v1/tasks", tasks);
+
+app.use(notFound);
 
 const start = async () => {
   try {
